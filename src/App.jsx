@@ -40,10 +40,16 @@ export default function App() {
   const [bId,setBId] = useState('doenjang');
   const [category,setCategory] = useState('전체');
   const [modal,setModal] = useState(false);
+  const [dailyPick,setDailyPick] = useState(null);
   const [slot,setSlot] = useState('A');
   const a = FOODS.find(f=>f.id===aId) || FOODS[0];
   const b = FOODS.find(f=>f.id===bId) || FOODS[1];
   const filtered = useMemo(()=>category==='전체'?FOODS:FOODS.filter(f=>f.category===category),[category]);
+
+  const pickOneFood = () => {
+    const pool = dailyPick ? FOODS.filter(f=>f.id!==dailyPick.id) : FOODS;
+    setDailyPick(pool[Math.floor(Math.random()*pool.length)]);
+  };
 
   const pickRandom = () => {
     const shuffled = [...FOODS].sort(()=>Math.random()-.5);
@@ -127,6 +133,25 @@ export default function App() {
 
       <section className="closing-banner"><div><p className="eyebrow">YOUR NEXT MEAL</p><h2>고민은 짧게,<br className="mobile-break"/> 한 끼는 맛있게.</h2></div><button className="button button-dark" onClick={()=>{pickRandom();document.getElementById('compare')?.scrollIntoView({behavior:'smooth'});}}>오늘의 메뉴 뽑기 <Shuffle size={15}/></button></section>
     </main>
+
+      <section className="daily-pick-section" aria-labelledby="daily-pick-title">
+        <div className="daily-pick-copy">
+          <p className="eyebrow">04 / TODAY'S RECOMMENDATION</p>
+          <h2 id="daily-pick-title">오늘의 추천 메뉴<br/>한 개 뽑기</h2>
+          <p>메뉴 고민은 여기까지. 버튼을 눌러 오늘의 맛있는 한 끼를 추천받아 보세요.</p>
+          <button className="button button-dark" onClick={pickOneFood}><Shuffle size={15}/> {dailyPick ? '다른 메뉴 뽑기' : '오늘의 메뉴 뽑기'}</button>
+        </div>
+        <div className="daily-pick-result" aria-live="polite">
+          {dailyPick ? <>
+            <span className="daily-pick-emoji">{dailyPick.emoji}</span>
+            <p className="eyebrow">TODAY'S PICK</p>
+            <h3>{dailyPick.name}</h3>
+            <p>{dailyPick.desc}</p>
+            <div className="daily-pick-meta"><span>{dailyPick.calories} kcal</span><span>{money(dailyPick.price)}</span></div>
+            <button className="daily-pick-compare" onClick={()=>{setAId(dailyPick.id);document.getElementById('compare')?.scrollIntoView({behavior:'smooth'});}}>비교 메뉴 A에 담기 <ArrowLeftRight size={14}/></button>
+          </> : <div className="daily-pick-empty"><span>🍽️</span><p>오늘은 어떤 메뉴가<br/>당신을 기다릴까요?</p></div>}
+        </div>
+      </section>
 
     <footer className="footer"><div className="footer-inner"><div><div className="footer-brand">HANSHIK</div><p>오늘의 한 끼를 더 즐겁게 선택하는<br/>한식 비교 가이드.</p></div><div className="footer-links"><a href="#compare">비교하기</a><a href="#explore">인기 한식</a><a href="#guide">한 끼 가이드</a></div><span className="copyright">© 2026 HANSHIK · MADE FOR EVERYDAY MEALS</span></div></footer>
 
