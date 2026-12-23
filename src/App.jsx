@@ -21,6 +21,16 @@ const FOODS = [
 const money = n => n.toLocaleString('ko-KR') + '원';
 const categories = ['전체', '국물요리', '밥·덮밥', '구이·볶음', '면요리', '찜·탕요리', '치킨'];
 
+function FoodIcon({ food, className = '' }) {
+  if (food.id !== 'yangnyeom-chicken') return <span className={className}>{food.emoji}</span>;
+  return <svg className={className + ' yangnyeom-drumstick'} viewBox="0 0 48 48" role="img" aria-label="빨간 양념치킨 닭다리">
+    <path d="M30.8 7.2c-5.5-2.1-12.1 1.1-16.7 7.4-4.1 5.6-5.2 12.2-2.1 16.1 3.7 4.7 11.7 3.5 18.2-2.2 6.4-5.7 9.1-14.1 4.9-18.6-1.1-1.2-2.5-2.1-4.3-2.7Z" fill="#d71920" stroke="#9f1018" strokeWidth="1.8"/>
+    <path d="M14.4 28.7 8.8 34.3" stroke="#d71920" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M8.8 34.3 5.4 37.7M8.8 34.3l3.7 3.7" stroke="#f4e8d5" strokeWidth="4.2" strokeLinecap="round"/>
+    <path d="M20 12.5c-2.8 2.2-4.7 5.1-5.4 8" fill="none" stroke="#ff7777" strokeWidth="2.3" strokeLinecap="round"/>
+  </svg>;
+}
+
 function Metric({ label, a, b, unit, lowerBetter = false, max }) {
   const aWins = lowerBetter ? a < b : a > b;
   const bWins = lowerBetter ? b < a : b > a;
@@ -101,7 +111,7 @@ export default function App() {
         </div>
 
         <div className="comparison-card">
-          <div className="table-head"><span>비교 항목</span><strong>{a.emoji} {a.name}</strong><strong>{b.emoji} {b.name}</strong></div>
+          <div className="table-head"><span>비교 항목</span><strong><FoodIcon food={a} /> {a.name}</strong><strong><FoodIcon food={b} /> {b.name}</strong></div>
           <Metric label="칼로리" a={a.calories} b={b.calories} unit=" kcal" lowerBetter max={850}/>
           <Metric label="평균 가격" a={a.price} b={b.price} unit="원" lowerBetter max={18000}/>
           <div className="metric-row"><div className="metric-label">매운맛</div>{[a,b].map(f=><div className="metric-value spicy-value" key={f.id}><b>{f.spicy} / 5</b><span className="spice-dots">{[1,2,3,4,5].map(n=><i key={n} className={n<=f.spicy?'on':''}/>)}</span></div>)}</div>
@@ -118,7 +128,7 @@ export default function App() {
         <div className="section-heading"><div><p className="eyebrow">02 / EXPLORE & PICK</p><h2>인기 한식 둘러보기</h2></div><p className="section-note">카드를 누르면 비교 슬롯에 차례로 담겨요.</p></div>
         <div className="tabs">{categories.map(c=><button key={c} className={'tab '+(category===c?'active':'')} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         <div className="food-grid">{filtered.map(f=><button className={'food-card '+((aId===f.id||bId===f.id)?'selected':'')} key={f.id} onClick={()=>chooseFood(f.id)}>
-          <div className="food-card-top"><span className={'food-emoji '+(f.id==='yangnyeom-chicken'?'yangnyeom-icon':'')}>{f.emoji}</span><span className="food-category">{aId===f.id?'SLOT A':bId===f.id?'SLOT B':f.category}</span></div>
+          <div className="food-card-top"><FoodIcon food={f} className="food-emoji" /><span className="food-category">{aId===f.id?'SLOT A':bId===f.id?'SLOT B':f.category}</span></div>
           <h3>{f.name}</h3><p>{f.desc}</p><div className="food-card-bottom"><span>{f.calories} kcal</span><span>{money(f.price)}</span></div>
         </button>)}</div>
       </section>
@@ -145,7 +155,7 @@ export default function App() {
         </div>
         <div className="daily-pick-result" aria-live="polite">
           {dailyPick ? <>
-            <span className={'daily-pick-emoji '+(dailyPick.id==='yangnyeom-chicken'?'yangnyeom-icon':'')}>{dailyPick.emoji}</span>
+            <FoodIcon food={dailyPick} className="daily-pick-emoji" />
             <p className="eyebrow">TODAY'S PICK</p>
             <h3>{dailyPick.name}</h3>
             <p>{dailyPick.desc}</p>
