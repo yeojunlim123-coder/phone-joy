@@ -23,6 +23,7 @@ const money = n => n.toLocaleString('ko-KR') + '원';
 const categories = ['전체', '국물요리', '밥·덮밥', '구이·볶음', '면요리', '찜·탕요리', '치킨'];
 
 function FoodIcon({ food, className = '' }) {
+  if (food.id === 'naengmyeon') return <img className={className + ' naengmyeon-icon'} src="/assets/noodle-bowl.svg" alt="물냉면" />;
   if (food.id !== 'yangnyeom-chicken') return <span className={className}>{food.emoji}</span>;
   return <svg className={className + ' yangnyeom-drumstick'} viewBox="0 0 48 48" role="img" aria-label="빨간 양념치킨 닭다리">
     <path d="M30.8 7.2c-5.5-2.1-12.1 1.1-16.7 7.4-4.1 5.6-5.2 12.2-2.1 16.1 3.7 4.7 11.7 3.5 18.2-2.2 6.4-5.7 9.1-14.1 4.9-18.6-1.1-1.2-2.5-2.1-4.3-2.7Z" fill="#c94b3b" stroke="#a63b31" strokeWidth="1.8"/>
