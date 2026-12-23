@@ -20,3 +20,8 @@
   .comparison-card .text-row { font-size: 11px; font-weight: 600; }
   .comparison-card .verdict p:last-child { font-size: 12px; font-weight: 600; }
 }
+
+
+/* Keep the comparison section title more compact */
+.compare-heading h2 { font-size: clamp(25px, 3.2vw, 38px); }
+@media(max-width:560px) { .compare-heading h2 { font-size: 27px; } }

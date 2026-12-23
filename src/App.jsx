@@ -10,10 +10,14 @@ const FOODS = [
   { id:'pork', name:'삼겹살', category:'구이·볶음', emoji:'🥓', calories:780, price:17000, spicy:1, protein:36, sodium:480, cooking:'직화 구이', mood:'저녁 모임 · 회식', desc:'노릇하게 구운 삼겹살을 쌈 채소와 마늘, 쌈장에 곁들이는 구이.' },
   { id:'sundubu', name:'순두부찌개', category:'국물요리', emoji:'🥣', calories:380, price:9500, spicy:4, protein:21, sodium:1720, cooking:'끓이기', mood:'칼칼하고 부드럽게', desc:'몽글몽글한 순두부와 해물, 달걀을 넣어 끓인 부드러운 찌개.' },
   { id:'naengmyeon', name:'물냉면', category:'면요리', emoji:'🍜', calories:440, price:11000, spicy:1, protein:14, sodium:1490, cooking:'삶기 · 냉육수', mood:'더운 날 · 입맛 없을 때', desc:'시원한 육수에 쫄깃한 면을 말아 먹는 산뜻한 별미.' },
+  { id:'gukbap', name:'국밥', category:'국물요리', emoji:'🍚', calories:520, price:10000, spicy:1, protein:25, sodium:1450, cooking:'삶기 · 끓이기', mood:'든든한 아침 · 따뜻한 한 끼', desc:'뜨끈한 국물에 밥을 말아 든든하게 즐기는 대표적인 한식.' },
+  { id:'sundae-gukbap', name:'순대국밥', category:'국물요리', emoji:'🥣', calories:600, price:11000, spicy:2, protein:27, sodium:1600, cooking:'삶기 · 끓이기', mood:'든든한 식사 · 해장', desc:'진한 돼지뼈 육수에 순대와 고기를 넣어 끓인 든든한 국밥.' },
+  { id:'gopdoritang', name:'곱도리탕', category:'찜·탕요리', emoji:'🍲', calories:780, price:15000, spicy:4, protein:35, sodium:1900, cooking:'끓이기 · 졸이기', mood:'매콤한 저녁 · 여럿이 함께', desc:'매콤한 닭볶음탕에 고소한 대창을 더해 진하게 끓인 메뉴.' },
+  { id:'jjimdak', name:'찜닭', category:'찜·탕요리', emoji:'🍗', calories:650, price:13000, spicy:2, protein:38, sodium:1700, cooking:'찜 · 졸이기', mood:'여럿이 함께하는 식사', desc:'간장 양념에 닭고기와 당면, 채소를 넣어 푹 조린 요리.' },
 ];
 
 const money = n => n.toLocaleString('ko-KR') + '원';
-const categories = ['전체', '국물요리', '밥·덮밥', '구이·볶음', '면요리'];
+const categories = ['전체', '국물요리', '밥·덮밥', '구이·볶음', '면요리', '찜·탕요리'];
 
 function Metric({ label, a, b, unit, lowerBetter = false, max }) {
   const aWins = lowerBetter ? a < b : a > b;
