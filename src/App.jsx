@@ -107,7 +107,7 @@ export default function App() {
           {[{food:a,id:aId,set:setAId,letter:'A'},{food:b,id:bId,set:setBId,letter:'B'}].map(s=><div className="select-card" key={s.letter}>
             <div className="select-top"><span className={'slot-tag '+(s.letter==='A'?'dark-tag':'light-tag')}>SLOT {s.letter}</span><span className="eyebrow">{s.food.category}</span></div>
             <label className="select-label" htmlFor={'food-'+s.letter}>비교할 메뉴</label>
-            <details className="select-control food-select"><summary id={'food-'+s.letter}><FoodIcon food={s.food} /> <span>{s.food.name}</span><ChevronDown size={18}/></summary><div className="food-select-menu">{FOODS.map(f=><button type="button" key={f.id} className={f.id===s.id?'active':''} onClick={e=>{s.set(f.id);e.currentTarget.closest('details').open=false;}}><FoodIcon food={f}/><span>{f.name}</span></button>)}</div></details>
+            <div className="select-control"><select id={'food-'+s.letter} value={s.id} onChange={e=>s.set(e.target.value)}>{FOODS.map(f=><option key={f.id} value={f.id}>{f.emoji} {f.name}</option>)}</select><ChevronDown size={18}/></div>
             <p className="select-desc">{s.food.desc}</p>
           </div>)}
         </div>
