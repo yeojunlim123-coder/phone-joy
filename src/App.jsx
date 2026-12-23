@@ -24,10 +24,10 @@ const categories = ['전체', '국물요리', '밥·덮밥', '구이·볶음', '
 function FoodIcon({ food, className = '' }) {
   if (food.id !== 'yangnyeom-chicken') return <span className={className}>{food.emoji}</span>;
   return <svg className={className + ' yangnyeom-drumstick'} viewBox="0 0 48 48" role="img" aria-label="빨간 양념치킨 닭다리">
-    <path d="M30.8 7.2c-5.5-2.1-12.1 1.1-16.7 7.4-4.1 5.6-5.2 12.2-2.1 16.1 3.7 4.7 11.7 3.5 18.2-2.2 6.4-5.7 9.1-14.1 4.9-18.6-1.1-1.2-2.5-2.1-4.3-2.7Z" fill="#d71920" stroke="#9f1018" strokeWidth="1.8"/>
-    <path d="M14.4 28.7 8.8 34.3" stroke="#d71920" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M30.8 7.2c-5.5-2.1-12.1 1.1-16.7 7.4-4.1 5.6-5.2 12.2-2.1 16.1 3.7 4.7 11.7 3.5 18.2-2.2 6.4-5.7 9.1-14.1 4.9-18.6-1.1-1.2-2.5-2.1-4.3-2.7Z" fill="#c94b3b" stroke="#a63b31" strokeWidth="1.8"/>
+    <path d="M14.4 28.7 8.8 34.3" stroke="#c94b3b" strokeWidth="5" strokeLinecap="round"/>
     <path d="M8.8 34.3 5.4 37.7M8.8 34.3l3.7 3.7" stroke="#f4e8d5" strokeWidth="4.2" strokeLinecap="round"/>
-    <path d="M20 12.5c-2.8 2.2-4.7 5.1-5.4 8" fill="none" stroke="#ff7777" strokeWidth="2.3" strokeLinecap="round"/>
+    <path d="M20 12.5c-2.8 2.2-4.7 5.1-5.4 8" fill="none" stroke="#e98b7d" strokeWidth="2.3" strokeLinecap="round"/>
   </svg>;
 }
 
