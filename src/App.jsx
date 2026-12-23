@@ -13,9 +13,9 @@ const FOODS = [
   { id:'gukbap', name:'국밥', category:'국물요리', emoji:'🍚', calories:520, price:10000, spicy:1, protein:25, sodium:1450, cooking:'삶기 · 끓이기', mood:'든든한 아침 · 따뜻한 한 끼', desc:'뜨끈한 국물에 밥을 말아 든든하게 즐기는 대표적인 한식.' },
   { id:'sundae-gukbap', name:'순대국밥', category:'국물요리', emoji:'🥣', calories:600, price:11000, spicy:2, protein:27, sodium:1600, cooking:'삶기 · 끓이기', mood:'든든한 식사 · 해장', desc:'진한 돼지뼈 육수에 순대와 고기를 넣어 끓인 든든한 국밥.' },
   { id:'gopdoritang', name:'곱도리탕', category:'찜·탕요리', emoji:'🍲', calories:780, price:15000, spicy:4, protein:35, sodium:1900, cooking:'끓이기 · 졸이기', mood:'매콤한 저녁 · 여럿이 함께', desc:'매콤한 닭볶음탕에 고소한 대창을 더해 진하게 끓인 메뉴.' },
-  { id:'jjimdak', name:'찜닭', category:'찜·탕요리', emoji:'🍗', calories:650, price:13000, spicy:2, protein:38, sodium:1700, cooking:'찜 · 졸이기', mood:'여럿이 함께하는 식사', desc:'간장 양념에 닭고기와 당면, 채소를 넣어 푹 조린 요리.' },
+  { id:'jjimdak', name:'찜닭', category:'찜·탕요리', emoji:'🥘', calories:650, price:13000, spicy:2, protein:38, sodium:1700, cooking:'찜 · 졸이기', mood:'여럿이 함께하는 식사', desc:'간장 양념에 닭고기와 당면, 채소를 넣어 푹 조린 요리.' },
   { id:'fried-chicken', name:'후라이드치킨', category:'치킨', emoji:'🍗', calories:800, price:19000, spicy:0, protein:45, sodium:1400, cooking:'튀기기', mood:'바삭한 치킨이 당길 때', desc:'바삭한 튀김옷과 촉촉한 닭고기의 담백한 맛을 즐기는 대표 치킨.' },
-  { id:'yangnyeom-chicken', name:'양념치킨', category:'치킨', emoji:'🍗', calories:900, price:21000, spicy:2, protein:42, sodium:1800, cooking:'튀기기 · 양념 버무리기', mood:'달콤매콤한 야식 · 함께하는 식사', desc:'바삭하게 튀긴 닭에 달콤하고 매콤한 양념을 골고루 버무린 치킨.' },
+  { id:'yangnyeom-chicken', name:'양념치킨', category:'치킨', emoji:'🌶️', calories:900, price:21000, spicy:2, protein:42, sodium:1800, cooking:'튀기기 · 양념 버무리기', mood:'달콤매콤한 야식 · 함께하는 식사', desc:'바삭하게 튀긴 닭에 달콤하고 매콤한 양념을 골고루 버무린 치킨.' },
 ];
 
 const money = n => n.toLocaleString('ko-KR') + '원';
