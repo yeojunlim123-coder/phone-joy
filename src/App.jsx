@@ -15,7 +15,7 @@ const FOODS = [
   { id:'gopdoritang', name:'곱도리탕', category:'찜·탕요리', emoji:'🍲', calories:780, price:15000, spicy:4, protein:35, sodium:1900, cooking:'끓이기 · 졸이기', mood:'매콤한 저녁 · 여럿이 함께', desc:'매콤한 닭볶음탕에 고소한 대창을 더해 진하게 끓인 메뉴.' },
   { id:'jjimdak', name:'찜닭', category:'찜·탕요리', emoji:'🥘', calories:650, price:13000, spicy:2, protein:38, sodium:1700, cooking:'찜 · 졸이기', mood:'여럿이 함께하는 식사', desc:'간장 양념에 닭고기와 당면, 채소를 넣어 푹 조린 요리.' },
   { id:'fried-chicken', name:'후라이드치킨', category:'치킨', emoji:'🍗', calories:800, price:19000, spicy:0, protein:45, sodium:1400, cooking:'튀기기', mood:'바삭한 치킨이 당길 때', desc:'바삭한 튀김옷과 촉촉한 닭고기의 담백한 맛을 즐기는 대표 치킨.' },
-  { id:'yangnyeom-chicken', name:'양념치킨', category:'치킨', emoji:'🌶️', calories:900, price:21000, spicy:2, protein:42, sodium:1800, cooking:'튀기기 · 양념 버무리기', mood:'달콤매콤한 야식 · 함께하는 식사', desc:'바삭하게 튀긴 닭에 달콤하고 매콤한 양념을 골고루 버무린 치킨.' },
+  { id:'yangnyeom-chicken', name:'양념치킨', category:'치킨', emoji:'🍗', calories:900, price:21000, spicy:2, protein:42, sodium:1800, cooking:'튀기기 · 양념 버무리기', mood:'달콤매콤한 야식 · 함께하는 식사', desc:'바삭하게 튀긴 닭에 달콤하고 매콤한 양념을 골고루 버무린 치킨.' },
 ];
 
 const money = n => n.toLocaleString('ko-KR') + '원';
@@ -118,7 +118,7 @@ export default function App() {
         <div className="section-heading"><div><p className="eyebrow">02 / EXPLORE & PICK</p><h2>인기 한식 둘러보기</h2></div><p className="section-note">카드를 누르면 비교 슬롯에 차례로 담겨요.</p></div>
         <div className="tabs">{categories.map(c=><button key={c} className={'tab '+(category===c?'active':'')} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         <div className="food-grid">{filtered.map(f=><button className={'food-card '+((aId===f.id||bId===f.id)?'selected':'')} key={f.id} onClick={()=>chooseFood(f.id)}>
-          <div className="food-card-top"><span className="food-emoji">{f.emoji}</span><span className="food-category">{aId===f.id?'SLOT A':bId===f.id?'SLOT B':f.category}</span></div>
+          <div className="food-card-top"><span className={'food-emoji '+(f.id==='yangnyeom-chicken'?'yangnyeom-icon':'')}>{f.emoji}</span><span className="food-category">{aId===f.id?'SLOT A':bId===f.id?'SLOT B':f.category}</span></div>
           <h3>{f.name}</h3><p>{f.desc}</p><div className="food-card-bottom"><span>{f.calories} kcal</span><span>{money(f.price)}</span></div>
         </button>)}</div>
       </section>
@@ -145,7 +145,7 @@ export default function App() {
         </div>
         <div className="daily-pick-result" aria-live="polite">
           {dailyPick ? <>
-            <span className="daily-pick-emoji">{dailyPick.emoji}</span>
+            <span className={'daily-pick-emoji '+(dailyPick.id==='yangnyeom-chicken'?'yangnyeom-icon':'')}>{dailyPick.emoji}</span>
             <p className="eyebrow">TODAY'S PICK</p>
             <h3>{dailyPick.name}</h3>
             <p>{dailyPick.desc}</p>
