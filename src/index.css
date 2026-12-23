@@ -34,3 +34,6 @@
 
 /* Red-tinted chicken leg for yangnyeom chicken */
 .yangnyeom-icon{display:inline-block;filter:hue-rotate(325deg) saturate(4) contrast(1.18) brightness(.92)}
+
+.yangnyeom-drumstick{width:1.25em;height:1.25em;vertical-align:-.2em;overflow:visible;filter:none}
+.daily-pick-emoji.yangnyeom-drumstick{width:48px;height:48px;vertical-align:middle}
