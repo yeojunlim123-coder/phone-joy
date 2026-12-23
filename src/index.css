@@ -43,3 +43,15 @@
 .naengmyeon-icon{display:inline-block;width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.2em}
 .food-emoji.naengmyeon-icon{width:38px;height:38px;vertical-align:middle}
 .daily-pick-emoji.naengmyeon-icon{width:48px;height:48px;vertical-align:middle}
+
+/* Custom food selector with matching menu icons */
+.food-select{position:relative}
+.food-select>summary{list-style:none;display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border:1px solid #e2e2df;border-radius:7px;background:#fff;font-size:20px;font-weight:700;letter-spacing:-.04em;color:#171717;cursor:pointer}
+.food-select>summary::-webkit-details-marker{display:none}
+.food-select>summary>span:nth-child(2){flex:1}
+.food-select>summary>svg:last-child{flex:none}
+.food-select[open]>summary{border-color:#aaa;border-radius:7px 7px 0 0}
+.food-select-menu{position:absolute;top:100%;left:0;right:0;z-index:15;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #e2e2df;border-top:0;border-radius:0 0 7px 7px;box-shadow:0 12px 24px #00000012;padding:4px}
+.food-select-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:5px;background:#fff;text-align:left;font-size:14px;color:#171717}
+.food-select-menu button:hover,.food-select-menu button.active{background:#f1f1eb}
+.food-select-menu button .naengmyeon-icon{width:1.5em;height:1.5em}
